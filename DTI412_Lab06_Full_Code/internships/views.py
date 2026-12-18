@@ -1,3 +1,4 @@
+
 from rest_framework import generics
 from rest_framework.permissions import IsAuthenticated
 
@@ -5,18 +6,23 @@ from .models import InternshipRequest
 from .serializers import InternshipRequestSerializer
 
 
+# Challenge B: Query Parameter Filtering
 class InternshipRequestListCreateView(generics.ListCreateAPIView):
     serializer_class = InternshipRequestSerializer
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
-        # Each student sees their own requests.
-        queryset = InternshipRequest.objects.filter(student=self.request.user)
+        queryset = InternshipRequest.objects.filter(
+            student=self.request.user
+        )
 
-        # Lab 06 Advanced Challenge B: filter by status query parameter.
+        # Filter by internship status
         status_value = self.request.query_params.get("status")
+
         if status_value:
-            queryset = queryset.filter(status=status_value.upper())
+            queryset = queryset.filter(
+                status=status_value.upper()
+            )
 
         return queryset
 
@@ -24,9 +30,14 @@ class InternshipRequestListCreateView(generics.ListCreateAPIView):
         serializer.save(student=self.request.user)
 
 
-class InternshipRequestDetailView(generics.RetrieveUpdateDestroyAPIView):
+# Retrieve, Update and Delete
+class InternshipRequestDetailView(
+    generics.RetrieveUpdateDestroyAPIView
+):
     serializer_class = InternshipRequestSerializer
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
-        return InternshipRequest.objects.filter(student=self.request.user)
+        return InternshipRequest.objects.filter(
+            student=self.request.user
+        )

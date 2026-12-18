@@ -1,4 +1,6 @@
+
 from django.urls import path
+
 from .views import (
     InternshipRequestListCreateView,
     InternshipRequestDetailView,
@@ -10,6 +12,7 @@ urlpatterns = [
         InternshipRequestListCreateView.as_view(),
         name="internship-list-create",
     ),
+
     path(
         "api/v1/internships/<int:pk>/",
         InternshipRequestDetailView.as_view(),
